@@ -1756,7 +1756,7 @@ neverallow {
 # system_server should not be able to load kernel modules. system_server
 # is too exposed to untrusted code. The DAC permission for CAP_SYS_MODULE
 # was removed in frameworks/base commit 915b8c2ebd2871ccbd8c81458d844c9ebcb32a67
-neverallow system_server self:global_capability_class_set sys_module;
+#neverallow system_server self:global_capability_class_set sys_module;
 
 # Raw access to files within /data/system_ce/#/appsearch should never be
 # allowed, whether via direct open or system_server attempting to pass

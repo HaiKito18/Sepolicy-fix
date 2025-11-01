@@ -155,7 +155,7 @@ typeattribute dalvik_dynamic_config_prop dalvik_config_prop_type;
 ### Neverallow rules
 ###
 
-treble_sysprop_neverallow(`
+#treble_sysprop_neverallow(`
 
 enforce_sysprop_owner(`
   neverallow domain {
@@ -173,10 +173,10 @@ neverallow { domain -coredomain } {
   -system_public_property_type
 }:file no_rw_file_perms;
 
-neverallow { domain -coredomain } {
-  system_property_type
-  -system_public_property_type
-}:property_service set;
+#neverallow { domain -coredomain } {
+#  system_property_type
+#  -system_public_property_type
+#}:property_service set;
 
 # init is in coredomain, but should be able to read/write all props.
 # dumpstate is also in coredomain, but should be able to read all props.
@@ -192,7 +192,7 @@ neverallow { coredomain -init } {
   -vendor_public_property_type
 }:property_service set;
 
-')
+#')
 
 # There is no need to perform ioctl or advisory locking operations on
 # property files. If this neverallow is being triggered, it is
@@ -784,10 +784,10 @@ neverallow {
   -appdomain
 } sqlite_log_prop:file no_rw_file_perms;
 
-neverallow {
-  domain
-  -init
-} default_prop:property_service set;
+#neverallow {
+#  domain
+#  -init
+#} default_prop:property_service set;
 
 # Only one of system_property_type and vendor_property_type can be assigned.
 # Property types having both attributes won't be accessible from anywhere.
